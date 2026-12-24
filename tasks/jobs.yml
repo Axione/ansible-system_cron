@@ -9,7 +9,7 @@
     month: "{{ item.month | d(omit) }}"
     name: "{{ item.name }}"
     special_time: "{{ item.special_time | d(omit) }}"
-    state: present
+    state: "{{ item.state | default('present') }}"
     user: "{{ item.user | d(omit) }}"
     weekday: "{{ item.weekday | d(omit) }}"
   loop: "{{ cron_jobs }}"
