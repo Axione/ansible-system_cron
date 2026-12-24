@@ -1,8 +1,14 @@
 ---
 - name: "Configure /etc/crontab"
-  ansible.builtin.include_tasks: crontab.yml
-  tags: crontab
+  ansible.builtin.include_tasks:
+    file: crontab.yml
+    apply:
+      tags: [crontab]
+  tags: [crontab]
 
 - name: "Configure cron jobs"
-  ansible.builtin.include_tasks: jobs.yml
-  tags: jobs
+  ansible.builtin.include_tasks:
+    file: jobs.yml
+    apply:
+      tags: [jobs, cron]
+  tags: [jobs, cron]

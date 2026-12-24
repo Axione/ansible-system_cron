@@ -39,7 +39,7 @@ See [variables](/defaults/main.yml) for the full list with raw defaults.
 
 | Variable | Default | Description |
 |----------|---------|--------------|
-| `crontab_config` | Standard Debian-style /etc/crontab (SHELL, PATH, hourly/daily/weekly/monthly run-parts as root) | Raw content written verbatim (after the ansible_managed header) into /etc/crontab. Validated with `crontab -T` before being applied — a syntax error is rejected instead of silently breaking the whole system crontab. |
+| `crontab_config` | Standard Debian-style /etc/crontab (SHELL, PATH, hourly/daily/weekly/monthly run-parts as root) | Raw content written verbatim (after the ansible_managed header) into /etc/crontab. Not validated: `crontab -T` does not exist on all the distributions. The default value runs the `/etc/cron.hourly`, `daily`, `weekly` and `monthly` folders on the Debian family only: the RedHat family already has `/etc/cron.d/0hourly` and anacron. |
 
 ### Cron jobs
 
